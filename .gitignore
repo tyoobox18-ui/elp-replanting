@@ -1,0 +1,11 @@
+# Konfigurasi lokal (berisi password) - jangan di-commit
+api/config.local.php
+
+# File sementara & sistem
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+/uploads/
+/vendor/
+/node_modules/
