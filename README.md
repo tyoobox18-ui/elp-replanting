@@ -18,6 +18,8 @@ Dashboard end-to-end replanting kelapa sawit: kondisi tanah, master plan, kecamb
 
 Panduan per modul ada di `docs/` (M01, M02, …).
 
+**Kebutuhan produk:** [docs/PRD.md](docs/PRD.md) · **Progres modul:** [docs/ROADMAP.md](docs/ROADMAP.md)
+
 ## Struktur folder
 
 ```
