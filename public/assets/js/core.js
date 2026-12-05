@@ -107,9 +107,20 @@
     if (!s) return '–';
     const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(s);
     if (!m) return s;
-    let t = m[3] + ' ' + BULAN[+m[2] - 1] + ' ' + m[1];
+    let t = (+m[3]) + ' ' + BULAN[+m[2] - 1] + ' ' + m[1];
     if (denganJam !== false && m[4]) t += ', ' + m[4] + ':' + m[5];
     return t;
+  };
+  /** Angka format Indonesia: ELP.angka(1234.5, 2) -> "1.234,50". Kosong/null -> "–". */
+  ELP.angka = function (n, desimal) {
+    if (n === null || n === undefined || n === '' || isNaN(n)) return '–';
+    const d = desimal === undefined ? 0 : desimal;
+    return Number(n).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+  };
+  /** Persen: ELP.persen(12.345) -> "12,3%". */
+  ELP.persen = function (n, desimal) {
+    const t = ELP.angka(n, desimal === undefined ? 1 : desimal);
+    return t === '–' ? t : t + '%';
   };
   ELP.inisial = function (nama) {
     return String(nama || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();

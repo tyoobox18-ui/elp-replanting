@@ -158,6 +158,16 @@ a.nav-item:hover { background: var(--line-2); color: var(--ink); }
 
 .konten { padding: 24px 28px 48px; display: flex; flex-direction: column; gap: 18px; max-width: 1440px; width: 100%; }
 
+/* ---------- tata letak halaman (dipakai semua modul) ---------- */
+.halaman-kepala { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end; }
+.halaman-kepala p { margin: 0; font-size: 13px; color: var(--ink-2); max-width: 720px; }
+.aksi-kepala { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filter .input { height: 38px; font-size: 13px; width: auto; }
+.filter input.input { width: 240px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-grid .penuh { grid-column: 1 / -1; }
+
 /* ---------- kartu ---------- */
 .kartu { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
 .kartu h2 { margin: 0; font-size: 15px; font-weight: 800; }
@@ -177,6 +187,28 @@ table.tabel { width: 100%; border-collapse: collapse; font-size: 13px; }
 .tabel tr:last-child td { border-bottom: none; }
 .tabel .kanan { text-align: right; }
 .kosong { padding: 28px; text-align: center; color: var(--muted); font-size: 13px; }
+.kosong b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
+.kosong .btn { margin-top: 12px; }
+
+/* galat per isian form */
+.field .galat { font-size: 12px; font-weight: 600; color: var(--bad); }
+.input[aria-invalid="true"] { border-color: var(--bad); }
+.field .satuan { display: flex; align-items: center; gap: 8px; }
+.field .satuan > span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* tabel jadi kartu di HP: tambahkan class "hp-kartu" dan data-label di setiap td */
+@media (max-width: 640px) {
+  table.tabel.hp-kartu, .tabel.hp-kartu tbody, .tabel.hp-kartu tr, .tabel.hp-kartu td { display: block; width: 100%; min-width: 0 !important; }
+  .tabel.hp-kartu thead { display: none; }
+  .tabel.hp-kartu tr { border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; margin-bottom: 10px; background: #fff; }
+  .tabel.hp-kartu td { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line-2); text-align: right; }
+  .tabel.hp-kartu tr td:last-child { border-bottom: none; }
+  .tabel.hp-kartu td::before { content: attr(data-label); font-size: 12px; font-weight: 600; color: var(--muted); text-align: left; }
+  .tabel.hp-kartu td:not([data-label])::before { content: none; }
+  .btn, .input { min-height: 44px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .filter input.input, .filter .input { width: 100%; }
+}
 
 /* ---------- dialog ---------- */
 dialog.dlg {

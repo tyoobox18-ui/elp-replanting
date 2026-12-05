@@ -1,8 +1,4 @@
 /* Admin pengguna, hak akses, log (M02). Mengikuti artboard AdminUser di canvas desain. */
-.halaman-kepala { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end; }
-.halaman-kepala p { margin: 0; font-size: 13px; color: var(--ink-2); max-width: 720px; }
-.aksi-kepala { display: flex; gap: 8px; flex-wrap: wrap; }
-
 .dua-kolom { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
 .kol-peran { flex: 1 1 280px; max-width: 340px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .kol-matriks { flex: 999 1 620px; min-width: 0; }
@@ -39,9 +35,6 @@ table.matriks th.hk, table.matriks td.hk { text-align: center; width: 72px; }
 .kotak.on { background: var(--green); }
 .kotak.off { border: 1.5px solid var(--field); }
 
-.filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.filter .input { height: 38px; font-size: 13px; width: auto; }
-.filter input.input { width: 240px; }
 
 .u-sel { display: flex; align-items: center; gap: 10px; }
 .u-sel b { display: block; }
@@ -51,8 +44,6 @@ table.matriks th.hk, table.matriks td.hk { text-align: center; width: 72px; }
 .chip.admin { background: var(--ink); color: #fff; }
 .aksi-baris { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
 
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.form-grid .penuh { grid-column: 1 / -1; }
 .daftar-cek { display: grid; gap: 6px; }
 .pilih-cakupan { display: flex; gap: 8px; flex-wrap: wrap; }
 .saklar { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; }
@@ -61,7 +52,3 @@ table.matriks th.hk, table.matriks td.hk { text-align: center; width: 72px; }
 .log-aksi { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 500; }
 .log-detail { color: var(--ink-2); max-width: 420px; word-break: break-word; }
 
-@media (max-width: 640px) {
-  .form-grid { grid-template-columns: 1fr; }
-  .filter input.input { width: 100%; }
-}
