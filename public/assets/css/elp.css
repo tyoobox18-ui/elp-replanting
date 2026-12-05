@@ -186,6 +186,7 @@ table.tabel { width: 100%; border-collapse: collapse; font-size: 13px; }
 .tabel td { padding: 10px 8px; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
 .tabel tr:last-child td { border-bottom: none; }
 .tabel .kanan { text-align: right; }
+.tabel td.mono { white-space: nowrap; }
 .kosong { padding: 28px; text-align: center; color: var(--muted); font-size: 13px; }
 .kosong b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
 .kosong .btn { margin-top: 12px; }
