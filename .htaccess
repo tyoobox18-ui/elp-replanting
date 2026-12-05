@@ -17,3 +17,11 @@ RedirectMatch 403 /(docs|database|tools)(/|$)
 <FilesMatch "^config\..*\.php$">
     Require all denied
 </FilesMatch>
+
+# 5. Halaman, CSS, dan JS selalu dicek ulang ke server (cepat: 304 bila tidak berubah),
+#    supaya pengguna langsung mendapat versi baru setelah aplikasi diperbarui.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|css|js)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
