@@ -43,12 +43,12 @@ FROM (
   SELECT 'B1', 'Jumlah peran aktif',
          CONVERT((SELECT COUNT(*) FROM sys_role WHERE aktif = 1) USING utf8mb4), '7'
   UNION ALL
-  SELECT 'B2', 'Parameter aktif',
-         CONVERT((SELECT COUNT(*) FROM mst_parameter WHERE aktif = 1) USING utf8mb4), '16'
+  SELECT 'B2', 'Parameter aktif (milik M01)',
+         CONVERT((SELECT COUNT(*) FROM mst_parameter WHERE aktif = 1 AND dipakai_di NOT LIKE 'M03%') USING utf8mb4), '16'
   UNION ALL
-  SELECT 'B3', 'Parameter dengan nilai global DISETUJUI',
+  SELECT 'B3', 'Parameter M01 dengan nilai global DISETUJUI',
          CONVERT((SELECT COUNT(DISTINCT parameter_id) FROM mst_parameter_nilai
-                  WHERE kebun_id IS NULL AND status = 'DISETUJUI') USING utf8mb4), '16'
+                  WHERE kebun_id IS NULL AND status = 'DISETUJUI' AND parameter_id IN (SELECT id FROM mst_parameter WHERE dipakai_di NOT LIKE 'M03%')) USING utf8mb4), '16'
   UNION ALL
   SELECT 'B4', 'View / fungsi / prosedur / trigger',
          CONVERT(CONCAT(

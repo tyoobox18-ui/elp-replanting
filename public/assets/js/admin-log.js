@@ -16,7 +16,12 @@
     USER_UBAH: ['User diubah', ''],
     USER_RESET_PW: ['Reset password', 'warn'],
     USER_BUKA_KUNCI: ['Buka kunci', ''],
-    AKSES_UBAH: ['Hak akses diubah', 'warn']
+    AKSES_UBAH: ['Hak akses diubah', 'warn'],
+    RESET_PW_CLI: ['Reset password (terminal)', 'warn'],
+    TANAH_ANALISA_BARU: ['Analisa tanah baru', 'ok'],
+    TANAH_ANALISA_UBAH: ['Analisa tanah diubah', ''],
+    TANAH_ANALISA_BATAL: ['Analisa tanah dibatalkan', 'warn'],
+    TANAH_BLOK_UBAH: ['Lahan blok diubah', 'warn']
   };
 
   const fHari = h('select', { class: 'input', 'aria-label': 'Rentang waktu' },

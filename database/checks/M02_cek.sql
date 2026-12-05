@@ -53,7 +53,7 @@ FROM (
   UNION ALL
   SELECT 'B1', 'Jumlah menu / sudah tersedia (M02)',
          CONVERT(CONCAT((SELECT COUNT(*) FROM sys_menu), ' / ',
-                        (SELECT IFNULL(GROUP_CONCAT(kode ORDER BY urutan), '-') FROM sys_menu WHERE tersedia = 1)) USING utf8mb4),
+                        (SELECT IFNULL(GROUP_CONCAT(kode ORDER BY urutan), '-') FROM sys_menu WHERE tersedia = 1 AND modul = 'M02')) USING utf8mb4),
          '15 / ADM_USER,ADM_LOG'
   UNION ALL
   SELECT 'B2', 'Jumlah menu per peran (matriks bawaan)',

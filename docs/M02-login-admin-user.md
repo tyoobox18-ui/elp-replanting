@@ -259,7 +259,7 @@ git log --oneline -3
        // ... baca v_blok_lengkap
    });
    ```
-4. Catat perubahan data penting dengan `audit($u['id'], $u['username'], 'DS01_SIMPAN', 'blok:KBN01-AFD01-A01', '...')`.
+4. Catat perubahan data penting dengan `audit($u['id'], $u['username'], 'TANAH_SIMPAN', 'blok:KBN01-AFD01-A01', '...')`. Kode aksi hanya huruf A–Z dan garis bawah (tanpa angka), lihat CLAUDE.md.
 
 - **M13:** halaman `diagram-db.html` (menu ADM_DIAGRAM) dan persetujuan rumus memakai hak **S** di menu RUMUS.
 - **M14:** ganti `app_env` ke `production`, aktifkan HTTPS (cookie otomatis `secure`), dan nonaktifkan akun demo.

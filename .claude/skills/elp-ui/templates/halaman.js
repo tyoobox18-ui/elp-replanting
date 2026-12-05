@@ -10,10 +10,12 @@
   if (!me) return;                          // tidak login / tidak berhak: core.js sudah menampilkan pesan
 
   // Status blok: warna SELALU bersama teks (jangan warna saja)
+  // Kode status sesuai CHECK mst_blok: TBM, TM, RENCANA_RP, PROSES_RP, NONAKTIF
   const STATUS = {
-    TM:      ['Tanaman menghasilkan', ''],
-    RENCANA: ['Rencana replanting', 'warn'],
-    PROSES:  ['Proses replanting', 'ok']
+    TBM:        ['Belum menghasilkan', ''],
+    TM:         ['Tanaman menghasilkan', ''],
+    RENCANA_RP: ['Rencana replanting', 'warn'],
+    PROSES_RP:  ['Proses replanting', 'ok']
   };
 
   /* ---------- elemen ---------- */

@@ -20,6 +20,7 @@ Hanya `public/` dan `api/` yang boleh dibuka browser (dijaga `.htaccess`). Janga
 ## Aturan membangun modul (pola dari M02)
 1. **Migrasi** `database/migrations/MMnn_nama.sql` (MM = nomor modul). Akhiri dengan `INSERT IGNORE INTO sys_migration (file_name, description)`. Nyalakan menu: `UPDATE sys_menu SET tersedia = 1 WHERE kode = 'DSxx';`
 2. **Endpoint** `api/dsxx.php`: `require auth.php` → `api_jalankan()` → `wajib_akses('DSxx', hak)` → `wajib_csrf()` untuk selain GET → saring dengan `cakupan_kebun()` → catat perubahan dengan `audit()`.
+   Kode aksi audit **hanya huruf A–Z dan `_`** (dijaga CHECK `^[A-Z_]{3,30}$`), mis. `TANAH_ANALISA_BARU`. Angka seperti `DS01_SIMPAN` membuat log **gagal tersimpan tanpa pesan**. Tambahkan labelnya di `LABEL` pada `public/assets/js/admin-log.js`.
 3. **Data blok** dibaca dari view `v_blok_lengkap`, bukan gabung tabel sendiri.
 4. **Angka rumus** lewat `fn_param(kode, kebun_id, tanggal)`. Jangan menulis angka seperti 143 atau 10% langsung di kode.
 5. **Halaman** ikuti skill `elp-ui` (`.claude/skills/elp-ui/SKILL.md`).
