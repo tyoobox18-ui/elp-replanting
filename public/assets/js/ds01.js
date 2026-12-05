@@ -125,19 +125,20 @@
   }
 
   function tabel(baris) {
-    const kolom = [['Blok'], ['Afdeling'], ['Luas (ha)', 1], ['Jenis tanah'], ['Topografi'], ['Analisa terakhir'], ['pH'], ['Kelas'], ['Status data'], ['']];
-    return h('table', { class: 'tabel hp-kartu', style: 'min-width:1020px' },
+    // Kolom penting (status, pH, kelas) di depan agar terlihat tanpa menggeser tabel
+    const kolom = [['Blok'], ['Afdeling'], ['Luas (ha)', 1], ['Jenis tanah'], ['Status data'], ['pH'], ['Kelas'], ['Analisa terakhir'], ['Topografi'], ['']];
+    return h('table', { class: 'tabel hp-kartu', style: 'min-width:980px' },
       h('thead', null, h('tr', null, kolom.map(([t, kanan]) => h('th', { scope: 'col', class: kanan ? 'kanan' : null }, t || h('span', { class: 'sr', text: 'Aksi' }))))),
       h('tbody', null, baris.map(b => h('tr', null,
         h('td', { 'data-label': 'Blok', class: 'mono', text: b.kode_lengkap }),
         h('td', { 'data-label': 'Afdeling', text: b.afdeling_nama }),
         h('td', { 'data-label': 'Luas (ha)', class: 'kanan num', text: ELP.angka(b.luas_ha, 2) }),
         h('td', { 'data-label': 'Jenis tanah', text: JENIS[b.jenis_tanah] || b.jenis_tanah }),
-        h('td', { 'data-label': 'Topografi', text: TOPO[b.topografi] || b.topografi }),
-        h('td', { 'data-label': 'Analisa terakhir', class: 'num', text: ELP.tgl(b.tgl_sampling, false) }),
+        h('td', { 'data-label': 'Status data' }, selData(b)),
         h('td', { 'data-label': 'pH', class: 'num' }, selPh(b)),
         h('td', { 'data-label': 'Kelas' }, selKelas(b.kelas_kesesuaian)),
-        h('td', { 'data-label': 'Status data' }, selData(b)),
+        h('td', { 'data-label': 'Analisa terakhir', class: 'num', text: ELP.tgl(b.tgl_sampling, false) }),
+        h('td', { 'data-label': 'Topografi', text: TOPO[b.topografi] || b.topografi }),
         h('td', { class: 'kanan' }, h('button', { class: 'btn kecil', type: 'button', 'aria-label': 'Detail blok ' + b.kode_lengkap, onclick: () => bukaDetail(b.blok_id) }, 'Detail'))
       )))
     );
