@@ -1,0 +1,24 @@
+/* Beranda (M02) */
+.sapa { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-end; }
+.sapa h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -.02em; }
+.sapa p { margin: 6px 0 0; color: var(--ink-2); }
+.peran-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+.grup-akses { display: flex; flex-direction: column; gap: 10px; }
+.grup-akses + .grup-akses { margin-top: 18px; }
+.grup-akses h3 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kartu-menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.kartu-menu {
+  display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none;
+}
+a.kartu-menu:hover { border-color: var(--green); color: var(--ink); }
+.kartu-menu.belum { background: #f8f9f6; }
+.km-atas { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.km-nama { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.hak-baris { display: flex; gap: 4px; }
+.hak { width: 26px; height: 22px; border-radius: 6px; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.hak.on { background: var(--green); color: #fff; }
+.hak.off { border: 1.5px solid var(--line); color: #9aa39c; }
+.legenda-hak { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+.legenda-hak b { color: var(--ink); }

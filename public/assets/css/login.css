@@ -1,0 +1,61 @@
+/* Halaman login & ganti password (M02) */
+.halaman-login { background: var(--bg); }
+.login { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 100vh; }
+
+.login-brand {
+  background: var(--green); color: #fff;
+  padding: 40px 48px; display: flex; flex-direction: column; gap: 28px;
+  position: relative; overflow: hidden;
+}
+.lb-atas { display: flex; align-items: center; gap: 12px; }
+.logo.terang { background: #fff; }
+.lb-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #cfe3d6; }
+.lb-judul h2 { margin: 0; font-size: clamp(34px, 4vw, 52px); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+.lb-judul p { margin: 14px 0 0; max-width: 440px; font-size: 15px; line-height: 1.55; color: #e0ede4; }
+
+/* peta blok dekoratif: kotak = blok kebun */
+.blokmap { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; max-width: 480px; margin-top: auto; }
+.blokmap span { aspect-ratio: 1.35; border-radius: 5px; background: #2e7d4f; }
+.blokmap span.c2 { background: #f2c14e; }
+.blokmap span.c3 { background: #8fb89d; }
+.blokmap span.c0 { background: rgba(255, 255, 255, .08); }
+.lb-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #e0ede4; }
+.lb-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lb-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.lb-legend .c1 { background: #2e7d4f; outline: 1px solid rgba(255,255,255,.35); }
+.lb-legend .c2 { background: #f2c14e; }
+.lb-legend .c3 { background: #8fb89d; }
+
+.login-form { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 24px 24px; gap: 24px; }
+.login-kartu { width: min(420px, 100%); display: flex; flex-direction: column; gap: 16px; }
+.login-kartu h1 { margin: 4px 0 6px; font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+.login-kartu .sub { font-size: 14px; color: var(--ink-2); margin: 0; }
+
+.pw-wrap { position: relative; display: block; }
+.pw-wrap .input { padding-right: 72px; }
+.pw-lihat { position: absolute; right: 6px; top: 6px; height: 30px; padding: 0 10px; border-radius: 8px; border: none; background: var(--line-2); font: inherit; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; }
+
+.demo { border: 1px dashed var(--field); border-radius: 12px; padding: 12px 14px; }
+.demo summary { cursor: pointer; font-size: 13px; font-weight: 700; }
+.demo .bantuan { margin: 8px 0 10px; }
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.demo-grid button { text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font: inherit; cursor: pointer; }
+.demo-grid button:hover { border-color: var(--green); }
+.demo-grid b { display: block; font-size: 12px; }
+.demo-grid small { font-size: 11px; color: var(--muted); }
+
+.login-kaki { width: min(420px, 100%); display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: auto; }
+
+/* aturan password */
+.aturan { list-style: none; margin: 0; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: grid; gap: 6px; font-size: 13px; }
+.aturan li { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.aturan li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--field); flex: none; }
+.aturan li.ok { color: var(--green-dk); font-weight: 600; }
+.aturan li.ok::before { background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E") center/12px no-repeat; border-color: var(--ok); }
+
+@media (max-width: 900px) {
+  .login { grid-template-columns: 1fr; }
+  .login-brand { padding: 28px 24px; gap: 18px; }
+  .blokmap, .lb-legend { display: none; }
+  .lb-judul h2 { font-size: 30px; }
+}

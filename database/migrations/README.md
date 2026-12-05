@@ -29,7 +29,14 @@ VALUES ('0104_mst_blok.sql', 'M01: mst_blok + view v_blok_lengkap');
 ## Folder terkait
 
 - `database/seeds/`  data contoh fiktif, hanya untuk lokal
-- `database/checks/` file cek otomatis per modul (`M01_cek.sql`, ...)
+- `database/checks/` file cek otomatis per modul (`M01_cek.sql`, `M02_cek.sql`, ...)
+
+## Daftar migrasi
+
+| File | Modul | Isi |
+|---|---|---|
+| 0101–0105 | M01 | user & peran, kebun/afdeling, stasiun IoT, blok, parameter |
+| 0201_sys_menu_akses.sql | M02 | menu, matriks akses L/I/U/S/E, log aktivitas, kunci akun |
 
 ## Cara menjalankan (phpMyAdmin)
 

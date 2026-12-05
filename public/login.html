@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk · ELP Replanting Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/elp.css">
+  <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body class="halaman-login">
+  <main class="login">
+    <section class="login-brand" aria-hidden="true">
+      <div class="lb-atas">
+        <span class="logo terang">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F5D3A" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 11C9 6 5 5 3 6c1 3 4 5 9 5z"/><path d="M12 11c3-5 7-6 9-5-1 3-4 5-9 5z"/><path d="M12 14c-2-3-5-4-7-3"/><path d="M12 14c2-3 5-4 7-3"/></svg>
+        </span>
+        <span class="lb-eyebrow">ELP Project · Replanting Kelapa Sawit</span>
+      </div>
+      <div class="lb-judul">
+        <h2>Replanting<br>Command Center</h2>
+        <p>Tanah, master plan, kecambah, PR&nbsp;/&nbsp;PO&nbsp;/&nbsp;GR, eksekusi, penanaman, dan curah hujan IoT dalam satu sumber data.</p>
+      </div>
+      <div class="blokmap" id="blokmap"></div>
+      <div class="lb-legend">
+        <span><i class="c1"></i>Tanaman menghasilkan</span>
+        <span><i class="c2"></i>Rencana replanting</span>
+        <span><i class="c3"></i>Proses replanting</span>
+      </div>
+    </section>
+
+    <section class="login-form">
+      <form id="form" class="login-kartu" novalidate>
+        <div>
+          <div class="eyebrow">Masuk</div>
+          <h1>Selamat datang</h1>
+          <p class="sub">Gunakan akun yang diberikan admin. Data yang tampil mengikuti peran Anda.</p>
+        </div>
+
+        <div id="pesan" class="pesan" role="alert" hidden></div>
+
+        <label class="field">
+          <span>Username</span>
+          <input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <span class="pw-wrap">
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="pw-lihat" id="lihat" type="button" aria-label="Tampilkan password" aria-pressed="false">Lihat</button>
+          </span>
+        </label>
+
+        <button class="btn primer lebar" id="masuk" type="submit">Masuk</button>
+
+        <p class="bantuan">Lupa password atau akun terkunci? Hubungi Admin Sistem untuk reset.</p>
+
+        <details class="demo" id="demo" hidden>
+          <summary>Akun demo (hanya mode lokal)</summary>
+          <p class="bantuan">Password awal semua akun: <b class="mono">ElpLokal#2026</b>. Klik untuk mengisi username.</p>
+          <div class="demo-grid" id="demo-grid"></div>
+        </details>
+      </form>
+      <footer class="login-kaki">
+        <a href="cek-lingkungan.html">Cek lingkungan</a>
+        <span>ELP Replanting · lokal</span>
+      </footer>
+    </section>
+  </main>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

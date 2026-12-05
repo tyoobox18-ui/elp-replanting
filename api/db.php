@@ -20,6 +20,12 @@ function app_config(): array
 
 function db(bool $withDatabase = true): PDO
 {
+    // Satu koneksi per permintaan (dipakai ulang), agar transaksi konsisten.
+    static $pool = [];
+    $key = $withDatabase ? 'db' : 'server';
+    if (isset($pool[$key])) {
+        return $pool[$key];
+    }
     $c = app_config();
     $dsn = sprintf(
         'mysql:host=%s;port=%d;charset=utf8mb4%s',
@@ -27,7 +33,7 @@ function db(bool $withDatabase = true): PDO
         $c['db_port'],
         $withDatabase ? ';dbname=' . $c['db_name'] : ''
     );
-    return new PDO($dsn, $c['db_user'], $c['db_pass'], [
+    return $pool[$key] = new PDO($dsn, $c['db_user'], $c['db_pass'], [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,

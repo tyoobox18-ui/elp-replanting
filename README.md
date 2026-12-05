@@ -11,9 +11,12 @@ Dashboard end-to-end replanting kelapa sawit: kondisi tanah, master plan, kecamb
 ## Menjalankan di komputer lokal
 
 1. Start **Apache** dan **MySQL** di XAMPP Control Panel.
-2. Jalankan `database/01_schema.sql` di HeidiSQL atau phpMyAdmin.
+2. phpMyAdmin → Import berurutan: `database/01_schema.sql`, lalu semua file `database/migrations/` dari nomor terkecil (0101 … 0201), lalu `database/seeds/` (hanya lokal).
 3. Salin `api/config.example.php` menjadi `api/config.local.php`, sesuaikan bila perlu.
-4. Buka http://localhost/elp-replanting/
+4. Buka http://localhost/elp-replanting/ → halaman login. Akun awal `admin` / `ElpLokal#2026` (wajib diganti saat login pertama).
+5. Cek lingkungan tanpa login: http://localhost/elp-replanting/public/cek-lingkungan.html
+
+Panduan per modul ada di `docs/` (M01, M02, …).
 
 ## Struktur folder
 
