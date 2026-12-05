@@ -1,0 +1,19 @@
+# Pengaman akses web ELP Replanting.
+# Hanya halaman aplikasi (public/) dan API (api/) yang boleh dibuka lewat browser.
+
+# 1. Jangan tampilkan daftar isi folder
+Options -Indexes
+
+# 2. Tolak semua file/folder yang diawali titik: .git, .claude, .gitignore, .htaccess, dll.
+RedirectMatch 403 /\.
+
+# 3. Tolak folder yang bukan untuk browser
+RedirectMatch 403 /(docs|database|tools)(/|$)
+
+# 4. Tolak jenis file dokumen, SQL, skrip, dan konfigurasi
+<FilesMatch "\.(md|sql|bat|sh|ini|log|bak|example\.php)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^config\..*\.php$">
+    Require all denied
+</FilesMatch>
