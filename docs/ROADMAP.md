@@ -1,10 +1,10 @@
 # Roadmap · ELP Replanting Command Center
 
-**Diperbarui:** 5 Desember 2026 · **Progres:** 3 dari 15 modul selesai (20%) · **Kebutuhan produk:** [PRD.md](PRD.md)
+**Diperbarui:** 5 Desember 2026 · **Progres:** 4 dari 15 modul selesai (27%) · **Kebutuhan produk:** [PRD.md](PRD.md)
 
 ```
 M00 M01 M02 M03 M04 M05 M06 M07 M08 M09 M10 M11 M12 M13 M14
- ✅  ✅  ✅  ▶️  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳
+ ✅  ✅  ✅  ✅  ▶️  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳
 ```
 
 Keterangan: ✅ selesai · ▶️ berikutnya · 🔧 sedang dikerjakan · ⏳ belum mulai
@@ -18,8 +18,8 @@ Keterangan: ✅ selesai · ▶️ berikutnya · 🔧 sedang dikerjakan · ⏳ be
 | **1. Fondasi** | M00 | Setup XAMPP, repo Git, database awal | – | ✅ | 2026-12-04 | 2026-12-04 | commit `7af2f7a` |
 | | M01 | Database inti & master: user/peran, kebun, afdeling, blok, stasiun IoT, parameter berversi | M00 | ✅ | 2026-12-04 | 2026-12-04 | `M01_cek.sql` 18/18 OK · `8d74e70` |
 | | M02 | Login, hak akses per peran, admin user, log aktivitas, alat reset password, pengaman akses web | M01 | ✅ | 2026-12-04 | 2026-12-05 | `M02_cek.sql` 13/13 OK · `305a5e1` |
-| **2. Data replanting** | M03 | DS-01 Kondisi tanah | M02 | ▶️ | | | `M03_cek.sql` |
-| | M04 | DS-02 Master plan RP + persetujuan Manajemen | M03 | ⏳ | | | `M04_cek.sql` |
+| **2. Data replanting** | M03 | DS-01 Kondisi tanah: analisa tanah per blok, tanda kedaluwarsa & pH, riwayat + batal | M02 | ✅ | 2026-12-05 | 2026-12-05 | `M03_cek.sql` 14/14 OK · [M03](M03-ds01-kondisi-tanah.md) |
+| | M04 | DS-02 Master plan RP + persetujuan Manajemen | M03 | ▶️ | | | `M04_cek.sql` |
 | | M05 | DS-03 Kebutuhan kecambah (rumus via `fn_param`) | M04 | ⏳ | | | `M05_cek.sql` |
 | | M06 | DS-04 Produksi kecambah (PN, MN, afkir) | M05 | ⏳ | | | `M06_cek.sql` |
 | | M07 | DS-05 PR · PO · GR, lead time | M05 | ⏳ | | | `M07_cek.sql` |
@@ -57,6 +57,9 @@ Sebuah modul dianggap selesai bila **semua** poin ini terpenuhi:
 | 2026-12-05 | Nilai parameter awal perlu dikonfirmasi pemilik masing-masing sebelum go-live | Terbuka (M13) |
 | 2026-12-05 | Format data IoT curah hujan belum diketahui | Terbuka (sebelum M09) |
 | 2026-12-05 | Folder `.git`, `.claude`, `docs` sempat bisa dibuka lewat browser | ✅ Ditutup dengan `.htaccess` |
+| 2026-12-05 | Contoh kode aksi log `DS01_SIMPAN` (berisi angka) ditolak CHECK sehingga log hilang diam-diam | ✅ Aturan ditulis di `CLAUDE.md`, contoh diperbaiki |
+| 2026-12-05 | Browser memakai CSS/JS lama dari cache setelah pembaruan | ✅ `Cache-Control: no-cache` di `.htaccess` |
+| 2026-12-05 | Nilai 3 parameter tanah (umur analisa 3 th, pH 4,0–6,5) perlu dikonfirmasi Agronomi | Terbuka (M13) |
 
 ---
 
@@ -66,6 +69,7 @@ Sebuah modul dianggap selesai bila **semua** poin ini terpenuhi:
 |---|---|
 | 2026-12-04 | M00 dan M01 selesai |
 | 2026-12-05 | M02 selesai; repo terhubung ke GitHub; PRD dan roadmap dibuat |
+| 2026-12-05 | CLAUDE.md + skill `elp-ui` (standar UI/UX); M03 DS-01 Kondisi tanah selesai |
 
 ### Cara memperbarui roadmap ini
 Setiap selesai satu modul: ubah status di tabel fase, isi tanggal dan bukti, geser tanda ▶️ ke modul berikutnya di baris progres, tambah satu baris di Riwayat, lalu commit bersama pekerjaan modulnya.
