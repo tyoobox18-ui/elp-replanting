@@ -52,8 +52,8 @@ Hak per menu: **L**ihat · **I**nput · **U**bah · **S**etujui · **E**kspor (m
 | Pengguna & hak akses | ADM_USER | Kelola user, peran, cakupan kebun, matriks akses | M02 ✅ |
 | Log aktivitas | ADM_LOG | Jejak login dan perubahan, unduh CSV | M02 ✅ |
 | DS-01 Kondisi tanah | DS01 | Jenis tanah, topografi, hasil analisa tanah per blok, tanda kedaluwarsa & pH | M03 ✅ |
-| DS-02 Master plan RP | DS02 | Blok terpilih replanting per tahun, kriteria (umur ≥ 25 th, SPH < 100), persetujuan | M04 |
-| DS-03 Kebutuhan kecambah | DS03 | Hitung kebutuhan kecambah per blok dari parameter | M05 |
+| DS-02 Master plan RP | DS02 | Blok terpilih replanting per tahun & kebun, kriteria (umur ≥ 25 th **atau** SPH < 100, dari parameter), target bulan tumbang & tanam, persetujuan Manajemen berversi | M04 🔧 |
+| DS-03 Kebutuhan kecambah | DS03 | Hitung kebutuhan kecambah per blok dari master plan berlaku + parameter, penyesuaian beralasan, jadwal semai & batas PO, persetujuan Agronomi/Manajemen berversi | M05 🔧 |
 | DS-04 Produksi kecambah | DS04 | Pre-nursery, main nursery, afkir, bibit siap tanam | M06 |
 | DS-05 PR · PO · GR | DS05 | Permintaan, pesanan, penerimaan kecambah dan material; lead time | M07 |
 | DS-06 Eksekusi replanting | DS06 | Progres harian pekerjaan replanting per blok (⚠️ rincian tahapan dikonfirmasi di M08) | M08 |

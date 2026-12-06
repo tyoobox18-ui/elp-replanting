@@ -38,6 +38,8 @@ VALUES ('0104_mst_blok.sql', 'M01: mst_blok + view v_blok_lengkap');
 | 0101–0105 | M01 | user & peran, kebun/afdeling, stasiun IoT, blok, parameter |
 | 0201_sys_menu_akses.sql | M02 | menu, matriks akses L/I/U/S/E, log aktivitas, kunci akun |
 | 0301_ds01_tanah.sql | M03 | analisa tanah per blok + trigger, 3 parameter tanah, view v_ds01_tanah, menu DS01 |
+| 0401_ds02_master_plan.sql | M04 | master plan RP berversi + blok + jejak alur, trigger pembuat ≠ penyetuju, fn_ds02_kriteria, view v_ds02_*, menu DS02 |
+| 0501_ds03_kebutuhan_kecambah.sql | M05 | kebutuhan kecambah berversi + blok + jejak, prosedur rumus sp_ds03_hitung, view v_ds03_*, menu DS03 |
 
 ## Cara menjalankan (phpMyAdmin)
 

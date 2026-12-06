@@ -1,10 +1,10 @@
 # Roadmap · ELP Replanting Command Center
 
-**Diperbarui:** 5 Desember 2026 · **Progres:** 4 dari 15 modul selesai (27%) · **Kebutuhan produk:** [PRD.md](PRD.md)
+**Diperbarui:** 6 Desember 2026 · **Progres:** 4 dari 15 modul selesai (27%), M04 & M05 tinggal uji peran & commit · **Kebutuhan produk:** [PRD.md](PRD.md)
 
 ```
 M00 M01 M02 M03 M04 M05 M06 M07 M08 M09 M10 M11 M12 M13 M14
- ✅  ✅  ✅  ✅  ▶️  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳
+ ✅  ✅  ✅  ✅  🔧  🔧  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳  ⏳
 ```
 
 Keterangan: ✅ selesai · ▶️ berikutnya · 🔧 sedang dikerjakan · ⏳ belum mulai
@@ -19,8 +19,8 @@ Keterangan: ✅ selesai · ▶️ berikutnya · 🔧 sedang dikerjakan · ⏳ be
 | | M01 | Database inti & master: user/peran, kebun, afdeling, blok, stasiun IoT, parameter berversi | M00 | ✅ | 2026-12-04 | 2026-12-04 | `M01_cek.sql` 18/18 OK · `8d74e70` |
 | | M02 | Login, hak akses per peran, admin user, log aktivitas, alat reset password, pengaman akses web | M01 | ✅ | 2026-12-04 | 2026-12-05 | `M02_cek.sql` 13/13 OK · `305a5e1` |
 | **2. Data replanting** | M03 | DS-01 Kondisi tanah: analisa tanah per blok, tanda kedaluwarsa & pH, riwayat + batal | M02 | ✅ | 2026-12-05 | 2026-12-05 | `M03_cek.sql` 14/14 OK · [M03](M03-ds01-kondisi-tanah.md) |
-| | M04 | DS-02 Master plan RP + persetujuan Manajemen | M03 | ▶️ | | | `M04_cek.sql` |
-| | M05 | DS-03 Kebutuhan kecambah (rumus via `fn_param`) | M04 | ⏳ | | | `M05_cek.sql` |
+| | M04 | DS-02 Master plan RP + persetujuan Manajemen (berversi, pembuat ≠ penyetuju) | M03 | 🔧 | 2026-12-06 | | `M04_cek.sql` 20/20 OK · [M04](M04-ds02-master-plan.md) · tunggu uji peran + commit |
+| | M05 | DS-03 Kebutuhan kecambah (rumus `sp_ds03_hitung` via `fn_param`, penyesuaian beralasan, persetujuan berversi) | M04 | 🔧 | 2026-12-06 | | `M05_cek.sql` 20/20 OK · [M05](M05-ds03-kebutuhan-kecambah.md) · tunggu uji peran + commit |
 | | M06 | DS-04 Produksi kecambah (PN, MN, afkir) | M05 | ⏳ | | | `M06_cek.sql` |
 | | M07 | DS-05 PR · PO · GR, lead time | M05 | ⏳ | | | `M07_cek.sql` |
 | | M08 | DS-06 Eksekusi replanting + DS-07 Penanaman | M04, M06 | ⏳ | | | `M08_cek.sql` |
@@ -60,6 +60,9 @@ Sebuah modul dianggap selesai bila **semua** poin ini terpenuhi:
 | 2026-12-05 | Contoh kode aksi log `DS01_SIMPAN` (berisi angka) ditolak CHECK sehingga log hilang diam-diam | ✅ Aturan ditulis di `CLAUDE.md`, contoh diperbaiki |
 | 2026-12-05 | Browser memakai CSS/JS lama dari cache setelah pembaruan | ✅ `Cache-Control: no-cache` di `.htaccess` |
 | 2026-12-05 | Nilai 3 parameter tanah (umur analisa 3 th, pH 4,0–6,5) perlu dikonfirmasi Agronomi | Terbuka (M13) |
+| 2026-12-06 | Kriteria kandidat RP: umur ≥ 25 th **atau** SPH < 100 (bukan "dan"); perlu dikonfirmasi Perencana | Terbuka (M13) |
+| 2026-12-06 | Parameter kecambah dibaca nilai hari ini (bukan nilai pada tahun RP); SPH pasir/lainnya memakai SPH mineral. Perlu dikonfirmasi Pembibitan & Agronomi | Terbuka (M13) |
+| 2026-12-06 | Fungsi SQL yang mengembalikan teks, dibandingkan dengan `''` dari PHP, gagal *Illegal mix of collations* | ✅ Pakai `CHAR_LENGTH(x) > 0`; dicatat di M04 |
 
 ---
 
@@ -70,6 +73,8 @@ Sebuah modul dianggap selesai bila **semua** poin ini terpenuhi:
 | 2026-12-04 | M00 dan M01 selesai |
 | 2026-12-05 | M02 selesai; repo terhubung ke GitHub; PRD dan roadmap dibuat |
 | 2026-12-05 | CLAUDE.md + skill `elp-ui` (standar UI/UX); M03 DS-01 Kondisi tanah selesai |
+| 2026-12-06 | M04 DS-02 Master plan RP dibangun dan diuji (database, API, halaman); menunggu uji peran demo & commit |
+| 2026-12-06 | M05 DS-03 Kebutuhan kecambah dibangun dan diuji; kelas tampilan bersama dipindah ke `elp.css` |
 
 ### Cara memperbarui roadmap ini
 Setiap selesai satu modul: ubah status di tabel fase, isi tanggal dan bukti, geser tanda ▶️ ke modul berikutnya di baris progres, tambah satu baris di Riwayat, lalu commit bersama pekerjaan modulnya.
