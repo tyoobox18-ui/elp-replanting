@@ -161,8 +161,8 @@ Tab **SQL** → tempel `database/checks/M05_cek.sql` → **Go** → **20 baris O
 - [x] Penjaga database & API menolak data salah dan "setujui sendiri"
 - [x] Menu DS-03 aktif; perubahan tercatat di Log aktivitas (9 kode `KECAMBAH_*`)
 - [x] Halaman lolos checklist `elp-ui` untuk akun admin (4 keadaan, form, HP 375px, tanpa error console)
-- [ ] Uji Langkah 3–5 dengan akun demo per peran
-- [ ] Commit `M05: kebutuhan kecambah` dan push, lalu ubah M05 di ROADMAP menjadi ✅
+- [x] Uji Langkah 3–5 dengan akun demo per peran (2026-12-06, dikonfirmasi pemilik)
+- [x] Commit `M05: DS-03 kebutuhan kecambah` dan push, lalu ubah M05 di ROADMAP menjadi ✅
 
 ## Catatan untuk modul berikutnya
 

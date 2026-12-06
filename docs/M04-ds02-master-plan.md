@@ -169,9 +169,9 @@ Jalankan juga `M01_cek.sql`, `M02_cek.sql`, `M03_cek.sql`: tetap OK semua (sebel
 - [x] Penjaga database & API menolak data salah dan "setujui sendiri"
 - [x] Menu DS-02 aktif; perubahan tercatat di Log aktivitas (11 kode aksi `RENCANA_*`)
 - [x] Halaman lolos checklist skill `elp-ui` untuk akun admin (4 keadaan, form, HP 375px, tanpa error console)
-- [ ] Uji Langkah 3–5 dengan akun demo per peran
-- [ ] `M01_cek` / `M02_cek` / `M03_cek` dijalankan ulang, tetap OK
-- [ ] Commit `M04: master plan RP dan persetujuan` dan push ke GitHub, lalu ubah M04 di ROADMAP menjadi ✅
+- [x] Uji Langkah 3–5 dengan akun demo per peran (2026-12-06, dikonfirmasi pemilik)
+- [x] `M01_cek` / `M02_cek` / `M03_cek` dijalankan ulang, tetap OK (18/13/14)
+- [x] Commit `M04: DS-02 master plan RP` dan push ke GitHub, lalu ubah M04 di ROADMAP menjadi ✅
 
 ## Catatan untuk modul berikutnya
 
