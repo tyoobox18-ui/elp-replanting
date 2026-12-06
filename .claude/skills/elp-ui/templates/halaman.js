@@ -53,24 +53,24 @@
 
   /* ---------- 4 keadaan: memuat · kosong · error · ada data ---------- */
   async function muat() {
-    wadah.replaceChildren(h('div', { class: 'kosong', text: 'Memuat data…' }));
+    wadah.replaceChildren(ELP.kerangka(6, true));
     try {
       const r = await ELP.api(API + '?' + query());
       tampilStats(r.baris);
       info.textContent = ELP.angka(r.baris.length) + ' blok';
       if (!r.baris.length) {
         const disaring = fCari.value || fStatus.value;
-        wadah.replaceChildren(h('div', { class: 'kosong' },
-          h('b', { text: disaring ? 'Tidak ada blok yang cocok' : 'Belum ada data' }),
+        wadah.replaceChildren(ELP.kosong(
+          disaring ? 'Tidak ada blok yang cocok' : 'Belum ada data',
           disaring ? 'Coba hapus kata kunci atau ganti status.' : 'Data akan muncul di sini setelah diinput.',
-          !disaring && tambah ? h('div', null, h('button', { class: 'btn primer', type: 'button', onclick: () => bukaForm() }, '+ Tambah data pertama')) : null));
+          !disaring && tambah ? h('button', { class: 'btn primer', type: 'button', onclick: () => bukaForm() }, ELP.ikon(ELP.IKON.tambah, 16), 'Tambah data pertama') : null,
+          disaring ? 'cari' : 'info'));
         return;
       }
       wadah.replaceChildren(tabel(r.baris));
     } catch (e) {
       // pesan dari server sudah berbahasa Indonesia; tambahkan jalan keluar
-      wadah.replaceChildren(h('div', { class: 'pesan bad' }, e.message + ' ',
-        h('button', { class: 'btn kecil', type: 'button', onclick: muat }, 'Coba lagi')));
+      wadah.replaceChildren(ELP.gagalMuat(e.message, muat));
     }
   }
 
@@ -145,7 +145,7 @@
       if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
 
       // 2) kirim, cegah klik ganda
-      simpan.disabled = true; simpan.textContent = 'Menyimpan…';
+      const selesai = ELP.sibuk(simpan, 'Menyimpan…');
       try {
         await ELP.api(API, { body: { kode_blok: iKode.value.trim(), luas_ha: Number(iLuas.value) } });
         d.close();
@@ -154,7 +154,7 @@
       } catch (e) {
         umum.textContent = e.message; umum.hidden = false;
       } finally {
-        simpan.disabled = false; simpan.textContent = 'Simpan';
+        selesai();
       }
     });
   }

@@ -14,7 +14,7 @@
     <section class="login-brand" aria-hidden="true">
       <div class="lb-atas">
         <span class="logo terang">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F5D3A" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 11C9 6 5 5 3 6c1 3 4 5 9 5z"/><path d="M12 11c3-5 7-6 9-5-1 3-4 5-9 5z"/><path d="M12 14c-2-3-5-4-7-3"/><path d="M12 14c2-3 5-4 7-3"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 11C9 6 5 5 3 6c1 3 4 5 9 5z"/><path d="M12 11c3-5 7-6 9-5-1 3-4 5-9 5z"/><path d="M12 14c-2-3-5-4-7-3"/><path d="M12 14c2-3 5-4 7-3"/></svg>
         </span>
         <span class="lb-eyebrow">ELP Project · Replanting Kelapa Sawit</span>
       </div>
@@ -22,44 +22,58 @@
         <h2>Replanting<br>Command Center</h2>
         <p>Tanah, master plan, kecambah, PR&nbsp;/&nbsp;PO&nbsp;/&nbsp;GR, eksekusi, penanaman, dan curah hujan IoT dalam satu sumber data.</p>
       </div>
-      <div class="blokmap" id="blokmap"></div>
-      <div class="lb-legend">
-        <span><i class="c1"></i>Tanaman menghasilkan</span>
-        <span><i class="c2"></i>Rencana replanting</span>
-        <span><i class="c3"></i>Proses replanting</span>
+      <ol class="lb-alur">
+        <li><span>01</span>Kondisi tanah</li>
+        <li><span>02</span>Master plan</li>
+        <li><span>03</span>Kecambah</li>
+        <li><span>04</span>Eksekusi &amp; tanam</li>
+      </ol>
+      <div class="lb-peta">
+        <div class="blokmap" id="blokmap"></div>
+        <div class="lb-legend">
+          <span><i class="c1"></i>Tanaman menghasilkan</span>
+          <span><i class="c2"></i>Rencana replanting</span>
+          <span><i class="c3"></i>Proses replanting</span>
+        </div>
       </div>
     </section>
 
     <section class="login-form">
       <form id="form" class="login-kartu" novalidate>
-        <div>
-          <div class="eyebrow">Masuk</div>
-          <h1>Selamat datang</h1>
-          <p class="sub">Gunakan akun yang diberikan admin. Data yang tampil mengikuti peran Anda.</p>
+        <div class="lk-kepala">
+          <span class="logo hp-saja" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 11C9 6 5 5 3 6c1 3 4 5 9 5z"/><path d="M12 11c3-5 7-6 9-5-1 3-4 5-9 5z"/><path d="M12 14c-2-3-5-4-7-3"/><path d="M12 14c2-3 5-4 7-3"/></svg>
+          </span>
+          <div>
+            <div class="eyebrow">Masuk</div>
+            <h1>Selamat datang</h1>
+          </div>
         </div>
+        <p class="sub-besar">Gunakan akun dari Admin Sistem. Menu dan data yang tampil mengikuti peran Anda.</p>
 
-        <div id="pesan" class="pesan" role="alert" hidden></div>
+        <div id="pesan" class="pesan" role="alert" tabindex="-1" hidden></div>
 
         <label class="field">
           <span>Username</span>
           <input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
         </label>
 
-        <label class="field">
-          <span>Password</span>
+        <div class="field">
+          <label class="field-label" for="password">Password</label>
           <span class="pw-wrap">
             <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
-            <button class="pw-lihat" id="lihat" type="button" aria-label="Tampilkan password" aria-pressed="false">Lihat</button>
+            <button class="pw-lihat" id="lihat" type="button" aria-label="Tampilkan password" aria-pressed="false"></button>
           </span>
-        </label>
+          <span class="capslock" id="capslock" hidden>Caps Lock menyala. Password membedakan huruf besar dan kecil.</span>
+        </div>
 
         <button class="btn primer lebar" id="masuk" type="submit">Masuk</button>
 
-        <p class="bantuan">Lupa password atau akun terkunci? Hubungi Admin Sistem untuk reset.</p>
+        <p class="bantuan tengah">Lupa password atau akun terkunci? Hubungi Admin Sistem untuk reset.</p>
 
         <details class="demo" id="demo" hidden>
-          <summary>Akun demo (hanya mode lokal)</summary>
-          <p class="bantuan">Password awal semua akun: <b class="mono">ElpLokal#2026</b>. Klik untuk mengisi username.</p>
+          <summary>Akun demo · mode lokal</summary>
+          <p class="bantuan">Password awal semua akun: <b class="mono">ElpLokal#2026</b>. Pilih akun untuk mengisi username.</p>
           <div class="demo-grid" id="demo-grid"></div>
         </details>
       </form>
