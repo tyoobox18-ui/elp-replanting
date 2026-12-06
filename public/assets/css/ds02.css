@@ -1,0 +1,4 @@
+/* DS-02 Master plan RP (M04). Hanya gaya khusus halaman ini; token & komponen bersama di elp.css. */
+
+/* Kotak pilihan "tampilkan semua" di saringan kandidat */
+.cek-saring { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); min-height: 38px; }
